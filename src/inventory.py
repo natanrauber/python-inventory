@@ -17,10 +17,13 @@ class Inventory:  # define class Inventory
 
     # Inventory from JSON
     def fromJson(self, jsonMap):
+        if not isinstance(jsonMap, list):
+            raise ValueError(
+                f'Invalid inventory: expected a JSON list, got {type(jsonMap).__name__}'
+            )
         self.itemList = []
         for element in jsonMap:
             item: Item = Item(element)
-            print(item.name)
             self.itemList.append(item)
 
     # Inventory to JSON
