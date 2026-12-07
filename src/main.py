@@ -21,7 +21,15 @@ while key != 0:
     print('[0] - EXIT')
 
     # read input
-    key = int(input('\n'))
+    try:
+        key = int(input('\n'))
+    except ValueError:
+        # Non-numeric input used to crash the program here, and since data
+        # is only saved on a clean exit, all unsaved changes were lost.
+        # Show an error and return to the menu instead.
+        print('Invalid option: please enter a number.')
+        input('\nPress any key to proceed...')
+        continue
 
     # input 1 - add items
     if key == 1:
