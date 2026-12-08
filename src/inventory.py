@@ -36,8 +36,19 @@ class Inventory:  # define class Inventory
         while key == 'Y':
             clearConsole()
             print("[INPUT]")
+            serial = input('\nSerial: ')
+            try:
+                int(serial)
+            except ValueError:
+                # A non-numeric serial used to crash the program in sortList,
+                # which sorts by int(serial), and since data is only saved on
+                # a clean exit, all unsaved changes were lost. Show an error
+                # and return to the menu instead.
+                print('Invalid serial: please enter a number.')
+                input('\nPress any key to proceed...')
+                return
             item = Item(
-                serial=input('\nSerial: '),
+                serial=serial,
                 name=input('Name..: '),
                 value=float(input('Value.: ')),
             )
