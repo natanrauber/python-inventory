@@ -55,7 +55,10 @@ class Inventory:  # define class Inventory
         foundItems = Inventory()
 
         # search and remove items
-        for item in self.itemList:
+        # Iterate over a copy: removing from self.itemList while iterating
+        # over it used to skip the item right after a removed one, so only
+        # the first of two items with the same serial was removed.
+        for item in list(self.itemList):
             if item.serial == param:
                 foundItems.itemList.append(item)
                 self.itemList.remove(item)
