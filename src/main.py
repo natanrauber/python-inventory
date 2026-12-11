@@ -1,9 +1,20 @@
 from common import *
 from inventory import *
 import json
+from pathlib import Path
+
+# resolve the data file relative to this script, not the working directory
+DATA_FILE = Path(__file__).resolve().parent / 'data' / 'inventory.json'
+
+
+def saveData():
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(DATA_FILE, 'w', encoding='utf-8') as myFile:
+        json.dump(inventory.toJson(), myFile, ensure_ascii=False, indent=4)
+
 
 # read data
-with open('src/data/inventory.json', 'r') as myFile:
+with open(DATA_FILE, 'r') as myFile:
     data = myFile.read()
 
 inventory = Inventory(json.loads(data))
@@ -26,12 +37,14 @@ while key != 0:
     # input 1 - add items
     if key == 1:
         inventory.add()
+        saveData()
 
     # input 2 - remove items
     if key == 2:
         clearConsole()
         print("[REMOVE]")
         inventory.remove()
+        saveData()
 
     # input 3 - print items
     if key == 3:
@@ -53,5 +66,4 @@ while key != 0:
         inventory.resumeValue()
 
 # save data
-with open('src/data/inventory.json', 'w', encoding='utf-8') as myFile:
-    json.dump(inventory.toJson(), myFile, ensure_ascii=False, indent=4)
+saveData()
